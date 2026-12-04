@@ -570,7 +570,7 @@ INITIAL_DATA = JSON.parse(JSON.stringify(DATA));
 
 function normalizeText(v) {
   if (v === null || v === undefined || v === '') return '—';
-  return String(v).trim() || '—';
+  return String(v).trim().replace(/\s+/g, ' ') || '—';
 }
 function excelDateToMonthYear(v) {
   if (typeof v === 'number' && isFinite(v)) {
@@ -869,7 +869,7 @@ function aggregate(periods, mode, groupField, rows) {
   let total = 0;
   for (const r of rows) {
     if (!matchesPeriod(r, periodSet, mode)) continue;
-    const name = (r[groupField] || '—');
+    const name = normalizeText(r[groupField]);
     const val = valueOf(r);
     total += val;
     map.set(name, (map.get(name) || 0) + val);
